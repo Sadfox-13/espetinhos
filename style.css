@@ -1,0 +1,220 @@
+/* Importação de fonte rústica (opcional) */
+@import url('https://fonts.googleapis.com/css2?family=Cabin:wght@400;700&display=swap');
+
+:root {
+    /* Cores do tema Amadeirado */
+    --cor-madeira-escura: #5d4037; /* Marrom escuro */
+    --cor-detalhe-quente: #ff7043; /* Laranja queimado (brasa) */
+    --cor-fundo-claro: #fcfcfc;
+    --cor-texto: #333333;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Cabin', sans-serif;
+}
+
+body {
+    background-color: var(--cor-fundo-claro);
+    color: var(--cor-texto);
+    padding: 20px;
+    display: flex;
+    flex-wrap: wrap; /* Permite que os elementos se quebrem em telas pequenas */
+    gap: 20px;
+}
+
+/* ################ HEADER/MENU ################ */
+
+header {
+    width: 100%;
+    text-align: center;
+    padding: 20px;
+    margin-bottom: 20px;
+    background-color: var(--cor-madeira-escura);
+    color: #ffffff;
+    border-radius: 8px;
+}
+
+header h1 {
+    font-size: 2.5em;
+    border-bottom: 3px solid var(--cor-detalhe-quente);
+    display: inline-block;
+    padding-bottom: 5px;
+}
+
+/* ################ SEÇÕES DO MENU ################ */
+
+#menu-container {
+    flex-grow: 1; /* Ocupa o máximo de espaço possível */
+    min-width: 60%; /* Garante que não fique muito estreito */
+}
+
+section {
+    margin-bottom: 30px;
+    padding: 20px 0;
+    border-bottom: 1px dashed #cccccc;
+}
+
+section h2 {
+    color: var(--cor-madeira-escura);
+    font-size: 1.8em;
+    margin-bottom: 15px;
+    border-left: 5px solid var(--cor-detalhe-quente);
+    padding-left: 10px;
+}
+
+/* Cards de Itens */
+.item-card {
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.item-card h3 {
+    color: var(--cor-detalhe-quente);
+    margin-bottom: 5px;
+}
+
+.item-card .preco {
+    font-weight: bold;
+    font-size: 1.2em;
+    color: var(--cor-madeira-escura);
+    margin: 10px 0;
+}
+
+/* Opções de Ponto da Carne */
+.opcoes {
+    margin: 10px 0;
+}
+
+.ponto-carne {
+    padding: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background-color: #fff;
+}
+
+
+/* Botões */
+.adicionar-carrinho {
+    background-color: var(--cor-detalhe-quente);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.3s;
+    margin-top: 10px;
+}
+
+.adicionar-carrinho:hover {
+    background-color: #e65100; /* Um tom mais escuro para o hover */
+}
+
+
+/* ################ CARRINHO (ASIDE) ################ */
+
+#carrinho {
+    width: 300px; /* Largura fixa para desktop */
+    background-color: #fff8e1; /* Fundo mais claro para destacar */
+    border: 2px solid var(--cor-madeira-escura);
+    padding: 20px;
+    border-radius: 8px;
+    height: fit-content; /* Se ajusta ao conteúdo */
+    position: sticky; /* Mantém o carrinho visível ao rolar */
+    top: 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+#carrinho h2 {
+    color: var(--cor-madeira-escura);
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+#lista-carrinho {
+    list-style: none;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 10px;
+}
+
+#lista-carrinho li {
+    padding: 5px 0;
+    font-size: 0.95em;
+}
+
+.total-area {
+    font-size: 1.3em;
+    font-weight: bold;
+    color: var(--cor-detalhe-quente);
+    margin-bottom: 15px;
+    text-align: right;
+}
+
+#finalizar-pedido {
+    width: 100%;
+    background-color: #25d366; /* Cor oficial do WhatsApp */
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 50px; /* Botão arredondado */
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+#finalizar-pedido:hover:not([disabled]) {
+    background-color: #128c7e;
+}
+
+#finalizar-pedido[disabled] {
+    background-color: #cccccc;
+    cursor: not-allowed;
+}
+
+
+/* #################################### */
+/* RESPONSIVIDADE (PARA CELULARES) */
+/* #################################### */
+@media (max-width: 768px) {
+    
+    body {
+        flex-direction: column; /* Coloca os itens um abaixo do outro */
+        padding: 10px;
+    }
+
+    #menu-container {
+        min-width: 100%; /* Ocupa a largura total */
+        order: 1; /* Menu aparece primeiro */
+    }
+
+    /* O carrinho passa para a largura total do celular */
+    #carrinho {
+        width: 100%;
+        order: 2; /* Carrinho aparece abaixo do menu */
+        position: static; /* Remove o 'sticky' para o mobile */
+    }
+    
+    /* Centraliza títulos */
+    section h2 {
+        text-align: center;
+        border-left: none;
+        padding-left: 0;
+    }
+
+    /* Ajuste de layout dos cards no celular */
+    .item-card {
+        flex-direction: column;
+        gap: 5px;
+    }
+}

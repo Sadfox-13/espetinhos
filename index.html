@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espetaria Gourmet - Pedidos Online</title>
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+
+    <header>
+        <h1>🔥 Espetaria Gourmet</h1>
+        <p>Seu pedido de churrasco, direto para o WhatsApp!</p>
+    </header>
+
+    <main id="menu-container">
+        
+        <section id="carnes">
+            <h2>🍖 Espetinhos de Carne Bovina</h2>
+            
+            <div class="item-card" data-nome="Espetinho Picanha" data-preco="12.00">
+                <h3>Picanha Especial</h3>
+                <p>Cortes nobres e suculentos, tempero da casa.</p>
+                <div class="opcoes">
+                    <label for="ponto-picanha">Ponto da Carne:</label>
+                    <select id="ponto-picanha" class="ponto-carne">
+                        <option value="Ao Ponto">Ao Ponto</option>
+                        <option value="Mal Passada">Mal Passada</option>
+                        <option value="Bem Passada">Bem Passada</option>
+                    </select>
+                </div>
+                <p class="preco">R$ 12,00</p>
+                <button class="adicionar-carrinho">Adicionar</button>
+            </div>
+
+            <div class="item-card" data-nome="Espetinho Maminha" data-preco="10.00">
+                <h3>Maminha na Brasa</h3>
+                <p>Maciez e sabor na medida certa.</p>
+                <div class="opcoes">
+                    <label for="ponto-maminha">Ponto da Carne:</label>
+                    <select id="ponto-maminha" class="ponto-carne">
+                        <option value="Ao Ponto">Ao Ponto</option>
+                        <option value="Mal Passada">Mal Passada</option>
+                        <option value="Bem Passada">Bem Passada</option>
+                    </select>
+                </div>
+                <p class="preco">R$ 10,00</p>
+                <button class="adicionar-carrinho">Adicionar</button>
+            </div>
+        </section>
+
+        <section id="outros-espetos">
+            <h2>🐔 Frango e Coração</h2>
+            
+            <div class="item-card" data-nome="Espetinho Frango" data-preco="8.00">
+                <h3>Frango com Bacon</h3>
+                <p>Cubos de peito de frango enrolados em bacon.</p>
+                <p class="preco">R$ 8,00</p>
+                <button class="adicionar-carrinho">Adicionar</button>
+            </div>
+
+            <div class="item-card" data-nome="Espetinho Coração" data-preco="7.00">
+                <h3>Coração de Galinha</h3>
+                <p>O clássico do churrasco, super temperado.</p>
+                <p class="preco">R$ 7,00</p>
+                <button class="adicionar-carrinho">Adicionar</button>
+            </div>
+        </section>
+
+        <section id="bebidas">
+            <h2>🥤 Bebidas (Refrigerantes)</h2>
+            
+            <div class="item-card" data-nome="Refri Lata Cola" data-preco="5.00">
+                <h3>Refrigerante (Lata)</h3>
+                <p>Coca-Cola, Guaraná, Soda. (Especificar no pedido)</p>
+                <p class="preco">R$ 5,00</p>
+                <button class="adicionar-carrinho">Adicionar</button>
+            </div>
+        </section>
+
+    </main>
+    
+    <aside id="carrinho">
+        <h2>🛍️ Seu Pedido</h2>
+        <ul id="lista-carrinho">
+            <li>Nenhum item no carrinho.</li>
+        </ul>
+        <p class="total-area">Total: <span id="total-carrinho">R$ 0,00</span></p>
+        <button id="finalizar-pedido" disabled>Finalizar Pedido via WhatsApp</button>
+    </aside>
+
+    <script src="script.js"></script>
+</body>
+</html>
